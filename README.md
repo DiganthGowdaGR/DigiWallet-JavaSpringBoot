@@ -28,6 +28,12 @@ src/main/java/com/wallet/
 ## Run
 
 ```bash
+mvn spring-boot:run
+```
+
+If Maven is not available on PATH, use:
+
+```bash
 .\.tools\apache-maven-3.9.6\bin\mvn.cmd spring-boot:run
 ```
 
@@ -46,3 +52,37 @@ Open:
   - JDBC URL: `jdbc:h2:mem:walletdb`
   - User: `sa`
   - Password: (empty)
+
+## Auth Flow
+
+- App start -> `/login`
+- New user -> `/register` -> submit -> redirected to `/login`
+- Login success -> `/home` (wallet page)
+- Logout -> `/logout` -> redirected to `/login`
+
+## Troubleshooting
+
+### Port 8080 already in use
+
+Error:
+
+```text
+Web server failed to start. Port 8080 was already in use.
+```
+
+Fix (PowerShell):
+
+```powershell
+netstat -ano | findstr :8080
+taskkill /PID <PID> /F
+mvn spring-boot:run
+```
+
+Alternative: run on another port (for example 8081):
+
+```powershell
+mvn --% -Dspring-boot.run.arguments=--server.port=8081 spring-boot:run
+```
+
+Note:
+- Keep only one `mvn spring-boot:run` process active at a time.

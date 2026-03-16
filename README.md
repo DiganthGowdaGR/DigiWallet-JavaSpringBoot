@@ -1,6 +1,6 @@
 # Digital Wallet Transaction Log System
 
-A Spring Boot MVC application that logs wallet transactions and displays running balance.
+A Spring Boot MVC application that logs wallet transactions and includes session-based login/register authentication.
 
 ## Tech Stack
 - Spring Boot (MVC)
@@ -13,13 +13,16 @@ A Spring Boot MVC application that logs wallet transactions and displays running
 ```
 src/main/java/com/wallet/
 ├── model/
-│   └── Transaction.java
+│   ├── Transaction.java
+│   └── User.java
 ├── repository/
-│   └── TransactionRepository.java
+│   ├── TransactionRepository.java
+│   └── UserRepository.java
 ├── service/
 │   └── TransactionService.java
 ├── controller/
-│   └── TransactionController.java
+│   ├── TransactionController.java
+│   └── AuthController.java
 ```
 
 ## Run
@@ -36,7 +39,9 @@ mvn spring-boot:run
 ```
 
 Open:
-- App: http://localhost:8080/
+- Login: http://localhost:8080/login
+- Register: http://localhost:8080/register
+- Wallet Home: http://localhost:8080/home
 - H2 Console: http://localhost:8080/h2-console
   - JDBC URL: `jdbc:h2:mem:walletdb`
   - User: `sa`

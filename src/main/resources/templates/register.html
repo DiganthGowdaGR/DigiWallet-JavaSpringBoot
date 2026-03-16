@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Register - Digital Wallet</title>
+    <style>
+        :root {
+            --ink: #18243f;
+            --muted: #5e6c84;
+            --card: #ffffff;
+            --danger: #b42318;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 20% 0%, #7a91f0, #666cd8 45%, #6f3eaa 100%);
+            color: var(--ink);
+            padding: 20px;
+        }
+
+        .card {
+            width: min(440px, 100%);
+            background: var(--card);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 18px 45px rgba(24, 36, 63, 0.25);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            margin: 6px 0 18px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 6px;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid #d8deea;
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6b72de;
+            box-shadow: 0 0 0 3px rgba(107, 114, 222, 0.15);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #5f7ee8, #7448bb);
+        }
+
+        .alert.error {
+            margin-top: 12px;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--danger);
+            border: 1px solid #fecdca;
+            background: #fef3f2;
+        }
+
+        .switch-link {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .switch-link a {
+            color: #4e5fcb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Digital Wallet</h1>
+    <p class="subtitle">Create your account</p>
+
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/register}" method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" th:value="${enteredUsername}" required/>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required/>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" required/>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="switch-link">Already have an account? <a th:href="@{/login}">Login here</a></p>
+</div>
+</body>
+</html>
